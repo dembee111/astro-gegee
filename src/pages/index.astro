@@ -1,11 +1,114 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Cards from "../components/Cards.astro";
+import data from "../data/data.json";
+import MainLayout from "../layouts/Layout.astro";
+const profileImage =
+  "https://1.bp.blogspot.com/-wE3xjDZVZW4/YVNmFGsJKII/AAAAAAAAF28/IULfITMewuMK5V89pCfhvGJDiHq6xlORwCLcBGAsYHQ/s0/Andrea%2BWu.jpeg";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const blogs = await Astro.glob<{
+  image: string;
+  title: string;
+  subtitle: string;
+}>("./blogs/*.md");
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout title="Нүүр хуудас">
+  <Fragment slot="css">
+    <link rel="stylesheet" href="/box.css" />
+    <link rel="stylesheet" href="/chart.css" />
+    <link rel="stylesheet" href="/report.css" />
+  </Fragment>
+  <div class="profile">
+    <img
+      src={profileImage}
+      alt="firebase blog"
+      width="100px"
+      height="100px"
+      class="profile__picture"
+    />
+    <div class="profile__details">
+      <h1>Andrew wu</h1>
+      <h2>Developer Advocate</h2>
+      <p>
+        Astro powers the world's fastest marketing sites, blogs, e-commerce
+        websites, and more.
+      </p>
+    </div>
+  </div>
+  <Cards data={data} />
+  <div class="featured-blogs">
+    <h3 class="featured-blogs__title">Featured Blogs</h3>
+    <p class="featured-blogs__description">
+      2024 has been a year of significant growth and innovation for Firebase.
+    </p>
+  </div>
+  <ol>
+    {
+      blogs.map((blog) => (
+        <li class="blogs__list">
+          <a href={blog.url} class="blog__link">
+            {blog.frontmatter.subtitle}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</MainLayout>
+
+<style>
+  .profile {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 1rem 0 3rem 0;
+  }
+
+  .profile__details {
+    flex: 1 0 300px;
+  }
+
+  .profile__details > h1 {
+    margin-top: 0;
+  }
+
+  .profile__picture {
+    border-radius: 50%;
+    margin: 0 2rem 1rem 0;
+  }
+  .featured-blogs {
+    margin: 0;
+    padding: 3rem 0 0 0;
+  }
+  .featured-blogs__title {
+    font-size: 2rem;
+    color: var(--grey-900);
+  }
+
+  .featured-blogs__description {
+    margin-top: -1.2rem;
+  }
+
+  .blogs {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .blogs__list {
+    border-bottom: 1px solid;
+    border-color: var(--grey-200);
+  }
+
+  .blog__link {
+    opacity: 1;
+    height: 100%;
+    display: block;
+    padding: 1rem 0;
+    color: var(--grey-200);
+    text-decoration: none;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  .blog__link:hover {
+    opacity: 0.7;
+  }
+</style>
